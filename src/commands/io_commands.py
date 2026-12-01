@@ -124,8 +124,8 @@ def setup():
                     inserted_proxy_instances.append(proxy)
 
             for relation_proxy, relation_tags in cls.relationships.items():
-                remapped_proxy = proxy_mapping.get(relation_proxy, relation_proxy)
-                remapped_tags = [tag_mapping.get(t, t) for t in relation_tags]
+                remapped_proxy = proxy_mapping[relation_proxy]
+                remapped_tags = [tag_mapping[t] for t in relation_tags]
                 if remapped_proxy in user_relationships and user_relationships[remapped_proxy] == remapped_tags:
                     continue
                 await database().relationships.set_relationship(remapped_proxy, remapped_tags)

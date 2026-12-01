@@ -79,9 +79,9 @@ class PluralKitImporter(Importer):
                 if not root.config.case_sensitive_proxy_tags:
                     parts = []
                     if prefix:
-                        parts.append(f"text.lower().startswith({prefix!r})")
+                        parts.append(f"text.lower().startswith({prefix.lower()!r})")
                     if postfix:
-                        parts.append(f"text.lower().endswith({postfix!r})")
+                        parts.append(f"text.lower().endswith({postfix.lower()!r})")
 
                     if member.keep_proxy:
                         parts.append("text")

@@ -62,9 +62,9 @@ class PluRalImporter(Importer):
                 else:
                     parts = []
                     if tag.prefix:
-                        parts.append(f"text.lower().startswith({tag.prefix!r})")
+                        parts.append(f"text.lower().startswith({tag.prefix.lower()!r})")
                     if tag.suffix:
-                        parts.append(f"text.lower().endswith({tag.suffix!r})")
+                        parts.append(f"text.lower().endswith({tag.suffix.lower()!r})")
 
                     if tag.suffix:
                         parts.append(f"text.slice({len(tag.prefix)}, -{len(tag.suffix)})")

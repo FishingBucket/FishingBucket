@@ -112,6 +112,8 @@ class Template:
                         current_content = ""
                         continue
             if escaped != 2:
+                if escaped == 1:
+                    current_content += "\\"
                 current_content += char
             prev = char
             if escaped > 0:
@@ -125,7 +127,7 @@ class Template:
         for part in parts:
             if isinstance(part, TextPart):
                 if part.content:
-                    part.content = part.content.replace("\\\\", "\\").replace("\\{", "{").replace("\\}", "}")
+                    part.content = part.content.replace("\\{", "{").replace("\\}", "}").replace("\\\\", "\\")
                     previous_part = simplified[-1] if len(simplified) != 0 else None
                     if isinstance(previous_part, TextPart):
                         simplified[-1].content += part.content

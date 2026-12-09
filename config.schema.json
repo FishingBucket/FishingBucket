@@ -66,6 +66,26 @@
       "title": "ApiServerPlatformConfig",
       "type": "object"
     },
+    "CDNConfig": {
+      "properties": {
+        "s3": {
+          "$ref": "#/$defs/S3Config"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "s3",
+        "url"
+      ],
+      "title": "CDNConfig",
+      "type": "object"
+    },
     "PlatformConfig": {
       "properties": {
         "token": {
@@ -158,8 +178,8 @@
           "title": "Bucket Name",
           "type": "string"
         },
-        "key": {
-          "title": "Key",
+        "access_key": {
+          "title": "Access Key",
           "type": "string"
         }
       },
@@ -167,7 +187,7 @@
         "endpoint",
         "key_id",
         "bucket_name",
-        "key"
+        "access_key"
       ],
       "title": "S3Config",
       "type": "object"
@@ -304,10 +324,10 @@
       ],
       "default": null
     },
-    "s3": {
+    "cdn": {
       "anyOf": [
         {
-          "$ref": "#/$defs/S3Config"
+          "$ref": "#/$defs/CDNConfig"
         },
         {
           "type": "null"
@@ -325,6 +345,6 @@
     "log_directory",
     "log_time_format"
   ],
-  "title": "Config_",
+  "title": "Config",
   "type": "object"
 }

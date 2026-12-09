@@ -47,8 +47,18 @@
     },
     "ratelimits": {
       "get_info": "10/minute",
-      "edit": "10/minute"
+      "edit": "10/minute",
+      "s3_upload": "20/minute"
     }
+  },
+  "cdn": {
+    "s3": {
+      "endpoint": "https://s3.us-east-2.amazonaws.com",
+      "key_id": "THISISANACCESSKEYID",
+      "bucket_name": "fishingbucket",
+      "access_key": "Ah28ANf012LmDFQLu123HKLBFCqwm2"
+    },
+    "url": "https://cdn.website.fish"
   },
   "website": {
     "dashboard": "https://website.fish/dashboard",

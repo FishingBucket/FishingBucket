@@ -342,6 +342,11 @@ def main():
                 "fluxer": {
                     "client_id": client_id,
                     "client_secret": client_secret,
+                },
+                "ratelimits": {
+                    "get_info": "10/second",
+                    "edit": "10/second",
+                    "s3_upload": "10/second"
                 }
             }
             if "discord" in output_dict:
@@ -359,6 +364,39 @@ def main():
     
         else:
             output_dict["api_server"] = None
+
+        do_cdn = prompt(
+            f"Do you want {bot_name} to use an external S3 CDN [y/n]?",
+            YN_VALIDATE
+        )
+        if do_cdn.lower()[0] == "y":
+            endpoint = prompt(
+                "Provide the internal base endpoint for your S3 bucket.",
+                (valid_url, "Make sure you are providing a valid URL!"),
+            )
+            key_id = prompt(
+                "Provide your S3 bucket's key ID."
+            )
+            bucket_name = prompt(
+                "Provide your S3 bucket's name."
+            )
+            access_key = prompt(
+                "Provide your secret access key to the S3 bucket. Make sure it has Write permissions.",
+                password=True
+            )
+            public_url = prompt(
+                "Provide the public URL for the bucket. The final images uploaded to the CDN will have its filename appended to this URL.",
+                (valid_url, "Make sure you are providing a valid URL!"),
+            )
+            output_dict["cdn"] = {
+                "s3": {
+                    "endpoint": endpoint,
+                    "key_id": key_id,
+                    "bucket_name": bucket_name,
+                    "access_key": access_key,
+                },
+                "url": public_url,
+            }
     
     
     print(H1)
